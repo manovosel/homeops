@@ -1,0 +1,78 @@
+## host: charlie | 2026-12-08T08:23:49+01:00
+## pveversion
+pve-manager/8.4.21/2606ac850d46da29 (running kernel: 6.8.12-41-pve)
+## addresses
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             192.0.2.69/32 fe80::3/64 
+vmbr606          UP             198.18.6.1/24 fe80::4/64 
+veth606i0@if2    UP             
+veth605i0@if2    UP             
+veth607i0@if2    UP             
+veth101i0@if2    UP             
+wg0              UNKNOWN        198.18.20.1/24 
+default via 192.0.2.1 dev enp1s0 
+203.0.113.0/24 dev wg0 scope link 
+198.18.20.0/24 dev wg0 proto kernel scope link src 198.18.20.1 
+198.18.6.0/24 dev vmbr606 proto kernel scope link src 198.18.6.1 
+192.0.2.1 dev enp1s0 scope link 
+198.51.100.0/24 dev wg0 scope link 
+## storage
+Name            Type     Status           Total            Used       Available        %
+charlie              dir     active      5283749888      1369121920      3914627968   25.91%
+local            dir     active        39052844        31126828         6289448   79.70%
+pve-data         dir     active       123268672       114508276         2452556   92.89%
+## qm list
+## pct list
+VMID       Status     Lock         Name                
+101        running                 guest-c101             
+605        running                 guest-c605                 
+606        running                 guest-c606           
+607        running                 guest-c607             
+## pct config 101
+cores: 2
+hostname: guest-c101
+memory: 2048
+mp0: /mnt/charlie,mp=/mnt/charlie
+mp1: /mnt/alpha,mp=/mnt/alpha
+net0: name=eth0,bridge=vmbr606,gw=198.18.6.1,hwaddr=02:00:00:00:00:19,ip=198.18.6.3/24,type=veth
+onboot: 1
+rootfs: local:101/vm-101-disk-0.raw,size=30G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if16        UP             198.18.6.3/24 
+br-25ba08059699  UP             198.18.18.1/16 
+docker0          DOWN           198.18.17.1/16 
+br-5d697d14986b  UP             198.18.19.1/16 
+## pct config 605
+cores: 1
+hostname: guest-c605
+memory: 2048
+net0: name=eth0,bridge=vmbr606,gw=198.18.6.1,hwaddr=02:00:00:00:00:20,ip=198.18.6.4/24,type=veth
+onboot: 1
+rootfs: local:605/vm-605-disk-0.raw,size=16G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if14        UP             198.18.6.4/24 
+## pct config 606
+cores: 4
+hostname: guest-c606
+memory: 4096
+net0: name=eth0,bridge=vmbr606,gw=198.18.6.1,hwaddr=02:00:00:00:00:21,ip=198.18.6.2/24,type=veth
+onboot: 1
+rootfs: pve-data:606/vm-606-disk-0.raw,size=128G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if13        UP             198.18.6.2/24 
+docker0          DOWN           198.18.17.1/16 
+br-eee27962f0a4  UP             198.18.19.1/16 
+## pct config 607
+cores: 2
+hostname: guest-c607
+memory: 1024
+net0: name=eth0,bridge=vmbr606,gw=198.18.6.1,hwaddr=02:00:00:00:00:22,ip=198.18.6.5/24,type=veth
+onboot: 1
+rootfs: local:607/vm-607-disk-0.raw,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if15        UP             198.18.6.5/24 
+## backup jobs

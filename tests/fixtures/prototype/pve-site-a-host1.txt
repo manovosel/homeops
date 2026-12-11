@@ -1,0 +1,215 @@
+## host: alpha | 2026-12-08T08:12:24+01:00
+## pveversion
+pve-manager/8.4.21/2606ac850d46da29 (running kernel: 6.8.12-30-pve)
+## addresses
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             
+vmbr0            UP             198.51.100.110/24 fe80::1/64 
+veth201i0@if2    UP             
+fwbr201i0        UP             
+fwpr201p0@fwln201i0 UP             
+fwln201i0@fwpr201p0 UP             
+tap202i0         UNKNOWN        
+veth204i0@if2    UP             
+fwbr204i0        UP             
+fwpr204p0@fwln204i0 UP             
+fwln204i0@fwpr204p0 UP             
+veth508i0@if2    UP             
+fwbr508i0        UP             
+fwpr508p0@fwln508i0 UP             
+fwln508i0@fwpr508p0 UP             
+tap500i0         UNKNOWN        
+fwbr500i0        UP             
+fwpr500p0@fwln500i0 UP             
+fwln500i0@fwpr500p0 UP             
+veth321i0@if2    UP             
+fwbr321i0        UP             
+fwpr321p0@fwln321i0 UP             
+fwln321i0@fwpr321p0 UP             
+veth100i0@if2    UP             
+fwbr100i0        UP             
+fwpr100p0@fwln100i0 UP             
+fwln100i0@fwpr100p0 UP             
+veth203i0@if2    UP             
+fwbr203i0        UP             
+fwpr203p0@fwln203i0 UP             
+fwln203i0@fwpr203p0 UP             
+veth205i0@if2    UP             
+fwbr205i0        UP             
+fwpr205p0@fwln205i0 UP             
+fwln205i0@fwpr205p0 UP             
+veth222i0@if2    UP             
+fwbr222i0        UP             
+fwpr222p0@fwln222i0 UP             
+fwln222i0@fwpr222p0 UP             
+default via 198.51.100.1 dev vmbr0 proto kernel onlink 
+198.51.100.0/24 dev vmbr0 proto kernel scope link src 198.51.100.110 
+## storage
+Name             Type     Status           Total            Used       Available        %
+charlie               dir     active      5283749888      1369116416      3914633472   25.91%
+local             dir     active        71017632        43447212        23917200   61.18%
+local-lvm     lvmthin     active       162897920       122401497        40496422   75.14%
+alpha               dir     active      3843484632      3243273276       404827244   84.38%
+## qm list
+      VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB) PID       
+       202 guest-a202                running    6144              32.00 2372      
+       500 guest-a500               running    6144              32.00 602805    
+## pct list
+VMID       Status     Lock         Name                
+100        running                 guest-a100             
+201        running                 guest-a201                
+203        running                 guest-a203                
+204        running                 guest-a204              
+205        running                 guest-a205               
+222        running                 guest-a222             
+321        running                 guest-a321                 
+507        stopped                 guest-a507            
+508        running                 guest-a508              
+509        stopped                 guest-a509                
+## qm config 202
+boot: order=scsi0
+cores: 2
+memory: 6144
+name: guest-a202
+net0: virtio=02:00:00:00:00:01,bridge=vmbr0
+onboot: 1
+scsi0: local-lvm:vm-202-disk-0,cache=writethrough,discard=on,size=32G,ssd=1
+## qm config 500
+boot: order=scsi0;net0
+cores: 1
+memory: 6144
+name: guest-a500
+net0: virtio=02:00:00:00:00:02,bridge=vmbr0,firewall=1
+onboot: 1
+scsi0: local-lvm:vm-500-disk-0,iothread=1,size=32G
+## pct config 100
+cores: 1
+hostname: guest-a100
+memory: 512
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:03,ip=dhcp,type=veth
+onboot: 1
+rootfs: local-lvm:vm-100-disk-1,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if146       UP             198.51.100.150/24 metric 1024 
+## pct config 201
+cores: 4
+hostname: guest-a201
+memory: 4096
+mp0: /mnt/alpha/data,mp=/data
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:04,ip=dhcp,type=veth
+onboot: 1
+rootfs: local-lvm:vm-201-disk-1,size=12G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if8         UP             198.51.100.201/24 
+## pct config 203
+cores: 1
+hostname: guest-a203
+memory: 1024
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:05,ip=dhcp,type=veth
+onboot: 1
+rootfs: local:203/vm-203-disk-0.raw,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if150       UP             198.51.100.203/24 
+## pct config 204
+cores: 2
+hostname: guest-a204
+memory: 4096
+mp0: /mnt/alpha/photos/guest-a204,mp=/mnt/shared/sharing/photos/guest-a204
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:06,ip=dhcp,type=veth
+onboot: 1
+rootfs: local-lvm:vm-204-disk-0,size=16G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if13        UP             198.51.100.206/24 
+docker0          DOWN           198.18.17.1/16 
+br-1cc6021aa288  UP             198.18.18.1/16 
+## pct config 205
+cores: 4
+hostname: guest-a205
+memory: 4096
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:07,ip=dhcp,type=veth
+onboot: 1
+rootfs: local:205/vm-205-disk-0.raw,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if154       UP             198.51.100.205/24 
+docker0          DOWN           198.18.17.1/16 
+br-72f1e4b6318d  UP             198.18.18.1/16 
+## pct config 222
+cores: 6
+hostname: guest-a222
+memory: 4096
+mp0: /mnt/guest-a202,mp=/mnt/guest-a202
+mp1: /mnt/guest-b201,mp=/mnt/guest-b201
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:08,ip=dhcp,type=veth
+onboot: 1
+rootfs: local-lvm:vm-222-disk-0,size=26G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if170       UP             198.51.100.223/24 
+## pct config 321
+cores: 2
+hostname: guest-a321
+memory: 2048
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:09,ip=dhcp,type=veth
+rootfs: local:321/vm-321-disk-0.raw,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if122       UP             198.51.100.224/24 
+br-77a553e683dc  UP             198.18.18.1/16 
+docker0          DOWN           198.18.17.1/16 
+## pct config 507
+cores: 1
+hostname: guest-a507
+memory: 512
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:10,ip=dhcp,type=veth
+onboot: 0
+rootfs: local-lvm:vm-507-disk-0,size=8G
+## pct config 508
+cores: 3
+hostname: guest-a508
+memory: 5120
+mp0: /mnt/guest-a508-data,mp=/mnt/guest-a508-data
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:11,ip=dhcp,type=veth
+onboot: 1
+rootfs: local:508/vm-508-disk-1.raw,size=24G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if25        UP             198.51.100.209/24 
+br-4ec83ef853e4  UP             198.18.19.1/16 
+br-7ff3a8ca1ec2  UP             198.18.18.1/16 
+docker0          DOWN           198.18.17.1/16 
+## pct config 509
+cores: 2
+hostname: guest-a509
+memory: 2048
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:12,ip=dhcp,type=veth
+rootfs: local:509/vm-509-disk-0.raw,size=8G
+## backup jobs
+vzdump: backup-410742a4-8a6e
+	schedule weekly
+	compress zstd
+	enabled 1
+	fleecing 0
+	mode snapshot
+	node alpha
+	notes-template {{guestname}}, {{vmid}}
+	prune-backups keep-last=4,keep-monthly=1
+	storage charlie
+	vmid 201
+
+vzdump: backup-23244c4f-424f
+	schedule monthly
+	compress zstd
+	enabled 1
+	fleecing 0
+	mode snapshot
+	node alpha
+	notes-template {{guestname}}, {{vmid}}
+	prune-backups keep-last=4
+	storage charlie
+	vmid 100,204,205,500,508,222,605
+

@@ -1,0 +1,44 @@
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Local/private HomeOps inventory
+/inventory.toml
+/inventory.local.toml
+/*.local.toml
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+
+# Keys / certificates / credentials
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Backup/staging/runtime data
+staging/
+tmp/
+.cache/
+
+AGENTS.md
+
+# Pi task working files (never published)
+reports/
+tasks/
+.pi/

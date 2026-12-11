@@ -1,0 +1,49 @@
+## host: guest-a500 | 2026-12-08T08:18:17+01:00
+lo               UNKNOWN        127.0.0.1/8 
+ens18            UP             198.51.100.220/24 
+docker0          DOWN           198.18.17.1/16 
+br-97903ad26ef8  UP             198.18.19.1/16 
+br-6e5660a65218  UP             198.18.18.1/16 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        31G   17G   13G  59% /
+## containers
+NAMES                         IMAGE                                            STATUS                  PORTS
+container-a01                        data.forgejo.org/forgejo/runner:13               Up 28 hours             
+container-a02   python:3.12-slim                                 Up 28 hours             0.0.0.0:8210->8080/tcp, [::]:8210->8080/tcp
+container-a03                     filegator/filegator:latest                       Up 28 hours             80/tcp, 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+container-a04                        ghcr.io/homeassistant-ai/ha-mcp:latest           Up 28 hours             0.0.0.0:8086->8086/tcp, [::]:8086->8086/tcp
+container-a05                     deluan/navidrome:latest                          Up 28 hours             0.0.0.0:4533->4533/tcp, [::]:4533->4533/tcp
+container-a06                        reveal-remote                                    Up 28 hours             0.0.0.0:8080->8080/tcp
+container-a07         crocodilestick/calibre-web-automated:latest      Up 28 hours (healthy)   0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+container-a08                   registry.k8s.io/git-sync/git-sync:v4.7.1         Up 28 hours             
+container-a09           ghcr.io/cbcoutinho/nextcloud-mcp-server:latest   Up 28 hours             8000/tcp
+container-a10                     ghcr.io/homeassistant-ai/ha-mcp:latest           Up 28 hours             0.0.0.0:8087->8086/tcp, [::]:8087->8086/tcp
+container-a11                   docker:dind                                      Up 28 hours             2375-2376/tcp
+## compose projects
+NAME                STATUS              CONFIG FILES
+ops              running(11)         /home/ops/docker-compose.yaml
+## volumes
+641b2900d7eebf9f1c203534d72d3de3f6a6a55b96a5fc46ed1fbfa828edd7b7
+5470af2ff626d22849827f4692ac9015e841a633a0fddea2beb2df13f91e8823
+c779a98031ba96f95550fcc8501e94b78928a139c06cbddd88682f1009b3c161
+d09def6b97b5243f703394a15db48cd6ff001430ba5bc8aa25d36daad0ce26e0
+e4a3abc771378949ac2013dfece741f6d131bca62dd20623a41f1e80ea249f88
+filegator_private
+filegator_repository
+ha-mcp-data
+guest-b201-mcp-data
+ops_gramps_cache
+ops_gramps_db
+ops_gramps_index
+ops_gramps_media
+ops_gramps_secret
+ops_gramps_thumb_cache
+ops_gramps_tmp
+ops_gramps_users
+ops_model-cache
+## networks
+bridge	bridge
+docker	bridge
+forgejo-runner	bridge
+host	host
+none	null

@@ -1,0 +1,20 @@
+[sites.home]
+description = "Primary site"
+
+[hosts.router]
+site = "home"
+address = "router.example.internal"
+ssh_user = "root"
+roles = ["openwrt", "wireguard"]
+
+[hosts.pve1]
+site = "home"
+address = "pve1.example.internal"
+ssh_user = "ops"
+roles = ["proxmox"]
+
+[hosts.docker1]
+site = "home"
+address = "docker1.example.internal"
+ssh_user = "ops"
+roles = ["docker"]

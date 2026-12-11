@@ -1,0 +1,32 @@
+## host: guest-b501 | 2026-12-08T08:17:22+01:00
+lo               UNKNOWN        127.0.0.1/8 
+ens18            UP             203.0.113.220/24 
+docker0          DOWN           198.18.17.1/16 
+br-14c657000bce  UP             198.18.18.1/16 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        31G  9.8G   20G  34% /
+## containers
+NAMES                IMAGE                                     STATUS        PORTS
+container-b01     ghcr.io/gramps-project/grampsweb:latest   Up 28 hours   5000/tcp
+container-b02   ghcr.io/gramps-project/grampsweb:latest   Up 28 hours   0.0.0.0:5055->5000/tcp, [::]:5055->5000/tcp
+container-b03             bentopdf/bentopdf-simple:latest           Up 28 hours   0.0.0.0:3000->8080/tcp, [::]:3000->8080/tcp
+container-b04      valkey/valkey:8-alpine                    Up 28 hours   6379/tcp
+container-b05           ops-gramps-mcp                         Up 28 hours   0.0.0.0:3940->3940/tcp, [::]:3940->3940/tcp
+## compose projects
+NAME                STATUS              CONFIG FILES
+ops              running(5)          /home/ops/docker-compose.yaml
+## volumes
+gramps_media
+ops_gramps_cache
+ops_gramps_db
+ops_gramps_index
+ops_gramps_media
+ops_gramps_secret
+ops_gramps_thumb_cache
+ops_gramps_tmp
+ops_gramps_users
+## networks
+bridge	bridge
+docker	bridge
+host	host
+none	null

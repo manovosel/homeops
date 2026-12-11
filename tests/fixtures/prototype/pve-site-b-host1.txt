@@ -1,0 +1,138 @@
+## host: bravo | 2026-12-08T08:14:12+01:00
+## pveversion
+pve-manager/8.4.21/2606ac850d46da29 (running kernel: 6.8.12-36-pve)
+## addresses
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             
+wlp0s12f0        DOWN           
+vmbr0            UP             203.0.113.110/24 fe80::2/64 
+wg0              UNKNOWN        198.18.20.3/24 
+veth803i0@if2    UP             
+fwbr803i0        UP             
+fwpr803p0@fwln803i0 UP             
+fwln803i0@fwpr803p0 UP             
+veth101i0@if2    UP             
+fwbr101i0        UP             
+fwpr101p0@fwln101i0 UP             
+fwln101i0@fwpr101p0 UP             
+veth802i0@if2    UP             
+fwbr802i0        UP             
+fwpr802p0@fwln802i0 UP             
+fwln802i0@fwpr802p0 UP             
+tap201i0         UNKNOWN        
+tap501i0         UNKNOWN        
+fwbr501i0        UP             
+fwpr501p0@fwln501i0 UP             
+fwln501i0@fwpr501p0 UP             
+veth223i0@if2    UP             
+fwbr223i0        UP             
+fwpr223p0@fwln223i0 UP             
+fwln223i0@fwpr223p0 UP             
+default via 203.0.113.1 dev vmbr0 proto kernel onlink 
+203.0.113.0/24 dev vmbr0 proto kernel scope link src 203.0.113.110 
+198.18.20.0/24 dev wg0 proto kernel scope link src 198.18.20.3 
+198.18.6.0/24 dev wg0 scope link src 203.0.113.110 
+198.51.100.0/24 dev wg0 scope link src 203.0.113.110 
+198.51.100.110 dev wg0 scope link src 203.0.113.110 
+## storage
+Name             Type     Status           Total            Used       Available        %
+charlie               dir     active      5283749888      1369116416      3914633472   25.91%
+local             dir     active        40626664        36371100         2159644   89.53%
+local-lvm     lvmthin     active        71553024        61213612        10339411   85.55%
+alpha               dir     active      3843484672      3243315200       404785152   84.38%
+usbhdd            dir   disabled               0               0               0      N/A
+## qm list
+      VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB) PID       
+       201 guest-b201                running    4096              32.00 1301185   
+       501 guest-b501               running    6144              32.00 3797747   
+## pct list
+VMID       Status     Lock         Name                
+101        running                 guest-b101               
+130        stopped                 guest-b130               
+223        running                 guest-b223                
+802        running                 guest-b802             
+803        running                 guest-b803             
+## qm config 201
+boot: order=sata0
+cores: 1
+memory: 4096
+name: guest-b201
+net0: virtio=02:00:00:00:00:13,bridge=vmbr0
+onboot: 1
+sata0: local-lvm:vm-201-disk-1,size=32G
+## qm config 501
+boot: order=scsi0;net0
+cores: 1
+memory: 6144
+name: guest-b501
+net0: virtio=02:00:00:00:00:14,bridge=vmbr0,firewall=1
+onboot: 1
+scsi0: local-lvm:vm-501-disk-0,discard=on,iothread=1,size=32G
+## pct config 101
+cores: 2
+hostname: guest-b101
+memory: 256
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=203.0.113.1,hwaddr=02:00:00:00:00:15,ip=203.0.113.15/24,type=veth
+onboot: 1
+rootfs: local-lvm:vm-101-disk-0,size=12G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if100       UP             203.0.113.15/24 
+## pct config 130
+cores: 2
+hostname: guest-b130
+memory: 1024
+net0: name=eth0,bridge=vmbr0,hwaddr=02:00:00:00:00:16,ip=dhcp,type=veth
+onboot: 1
+rootfs: local-lvm:vm-130-disk-0,size=4G
+## pct config 223
+cores: 1
+hostname: guest-b223
+memory: 256
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=203.0.113.1,hwaddr=02:00:00:00:00:05,ip=203.0.113.11/24,type=veth
+onboot: 1
+rootfs: local:223/vm-223-disk-0.raw,size=8G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if113       UP             203.0.113.11/24 
+docker0          DOWN           198.18.17.1/16 
+br-f50f8a6b16e0  UP             198.18.18.1/16 
+## pct config 802
+cores: 1
+hostname: guest-b802
+memory: 2048
+mp0: /mnt/alpha/data,mp=/data
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=203.0.113.1,hwaddr=02:00:00:00:00:17,ip=203.0.113.237/24,type=veth
+onboot: 0
+rootfs: local:802/vm-802-disk-0.raw,size=24G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if104       UP             203.0.113.237/24 
+br-140340a3dae8  UP             198.18.18.1/16 
+docker0          DOWN           198.18.17.1/16 
+## pct config 803
+cores: 1
+hostname: guest-b803
+memory: 256
+mp0: /mnt/alpha/data/delta,mp=/srv/delta
+mp1: /mnt/alpha/data/media,mp=/srv/media
+net0: name=eth0,bridge=vmbr0,firewall=1,hwaddr=02:00:00:00:00:18,ip=dhcp,type=veth
+onboot: 0
+rootfs: local:803/vm-803-disk-0.raw,size=16G
+# live addresses
+lo               UNKNOWN        127.0.0.1/8 
+docker0          DOWN           198.18.17.1/16 
+br-b44ead6e42ec  UP             198.18.18.1/16 
+## backup jobs
+vzdump: backup-69dbaad0-a1e4
+	schedule monthly
+	compress zstd
+	enabled 1
+	fleecing 0
+	mode snapshot
+	node bravo
+	notes-template {{guestname}}
+	prune-backups keep-last=4
+	storage charlie
+	vmid 803,223,802
+
